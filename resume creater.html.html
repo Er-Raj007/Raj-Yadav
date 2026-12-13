@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Resume Builder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #eef2f7;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+h2 {
+    color: #1e3a8a;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+label {
+    font-weight: bold;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    background: #2563eb;
+    margin: 5px;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+.save { background: #15803d; }
+.clear { background: #dc2626; }
+.print { background: #7c3aed; }
+
+#resume {
+    background: white;
+    padding: 35px;
+    border: 1px solid #ddd;
+    line-height: 1.6;
+    min-height: 500px;
+}
+
+#resume h1 {
+    color: #172554;
+    margin-bottom: 5px;
+}
+
+#resume h3 {
+    color: #1d4ed8;
+    border-bottom: 1px solid #bbb;
+    padding-bottom: 5px;
+}
+
+#resume img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    float: right;
+}
+
+.actions {
+    text-align: center;
+}
+
+@media print {
+    body { background: white; }
+    header, .form-area, .actions, .preview-title {
+        display: none !important;
+    }
+    .container {
+        margin: 0;
+        padding: 0;
+    }
+    .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+    }
+    #resume {
+        border: none;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MY PERSONAL RESUME BUILDER</h1>
+    <p>Create & Save Your Professional Resume</p>
+</header>
+
+<div class="container">
+
+<div class="form-area">
+
+<div class="card">
+<h2>1. Personal Information</h2>
+
+<label>Full Name</label>
+<input id="name" placeholder="Enter your full name">
+
+<label>Profile Photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<label>Mobile Number</label>
+<input id="phone" placeholder="Enter mobile number">
+
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter email">
+
+<label>Address</label>
+<textarea id="address" placeholder="Enter your address"></textarea>
+
+<label>Date of Birth</label>
+<input id="dob" type="date">
+
+<label>LinkedIn / Portfolio</label>
+<input id="linkedin" placeholder="Enter profile link">
+</div>
+
+<div class="card">
+<h2>2. Career Objective</h2>
+<textarea id="objective" placeholder="Write your career objective"></textarea>
+</div>
+
+<div class="card">
+<h2>3. Education Details</h2>
+<textarea id="education" placeholder="Example:
+BCA - University Name - 2026
+12th - School Name - 2025
+10th - School Name - 2023"></textarea>
+</div>
+
+<div class="card">
+<h2>4. Skills</h2>
+<textarea id="skills" placeholder="HTML, CSS, JavaScript, Python, MS Office..."></textarea>
+</div>
+
+<div class="card">
+<h2>5. Work Experience</h2>
+<textarea id="experience" placeholder="Company Name, Job Role, Duration and Responsibilities"></textarea>
+</div>
+
+<div class="card">
+<h2>6. Projects</h2>
+<textarea id="projects" placeholder="Project Name and Description"></textarea>
+</div>
+
+<div class="card">
+<h2>7. Certifications & Achievements</h2>
+<textarea id="certificates" placeholder="Enter certificates and achievements"></textarea>
+</div>
+
+<div class="card">
+<h2>8. Languages</h2>
+<textarea id="languages" placeholder="Hindi, English, etc."></textarea>
+</div>
+
+<div class="card">
+<h2>9. Hobbies & Interests</h2>
+<textarea id="hobbies" placeholder="Reading, Coding, Sports, etc."></textarea>
+</div>
+
+<div class="card">
+<h2>10. Declaration</h2>
+<textarea id="declaration">I hereby declare that all the information provided above is true to the best of my knowledge.</textarea>
+</div>
+
+<div class="actions">
+<button class="save" onclick="saveData()">💾 Save My Details</button>
+<button onclick="updateResume()">👁 Preview Resume</button>
+<button class="clear" onclick="clearData()">🗑 Clear All</button>
+</div>
+
+</div>
+
+<div class="card">
+<h2 class="preview-title">Your Resume Preview</h2>
+
+<div id="resume">
+<h2>Resume Preview</h2>
+<p>Fill your details and click Preview Resume.</p>
+</div>
+
+<div class="actions">
+<button class="print" onclick="window.print()">📄 Print / Save PDF</button>
+</div>
+</div>
+
+</div>
+
+<script>
+const fields = [
+"name","phone","email","address","dob","linkedin",
+"objective","education","skills","experience",
+"projects","certificates","languages","hobbies",
+"declaration"
+];
+
+let profilePhoto = "";
+
+document.getElementById("photo").addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Please select an image smaller than 2 MB.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        profilePhoto = e.target.result;
+        updateResume();
+    };
+
+    reader.readAsDataURL(file);
+});
+
+function saveData() {
+    const data = {};
+
+    fields.forEach(id => {
+        data[id] = document.getElementById(id).value;
+    });
+
+    data.photo = profilePhoto;
+
+    try {
+        localStorage.setItem("myResumeData", JSON.stringify(data));
+        alert("Your details have been saved successfully!");
+    } catch(error) {
+        alert("Storage full! Try using a smaller photo.");
+    }
+}
+
+function loadData() {
+    const saved = localStorage.getItem("myResumeData");
+
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    fields.forEach(id => {
+        if (data[id] !== undefined) {
+            document.getElementById(id).value = data[id];
+        }
+    });
+
+    profilePhoto = data.photo || "";
+    updateResume();
+}
+
+function section(title, value) {
+    if (!value || !value.trim()) return "";
+
+    return `
+        <h3>${title}</h3>
+        <p>${escapeHTML(value).replace(/\n/g, "<br>")}</p>
+    `;
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function updateResume() {
+    const get = id => document.getElementById(id).value;
+
+    const photoHTML = profilePhoto
+        ? `<img src="${profilePhoto}" alt="Profile Photo">`
+        : "";
+
+    document.getElementById("resume").innerHTML = `
+        ${photoHTML}
+        <h1>${escapeHTML(get("name") || "Your Name")}</h1>
+
+        <p>
+        ${escapeHTML(get("phone"))}
+        ${get("email") ? " | " + escapeHTML(get("email")) : ""}
+        </p>
+
+        <p>${escapeHTML(get("address"))}</p>
+
+        ${get("dob") ? "<p>Date of Birth: " + escapeHTML(get("dob")) + "</p>" : ""}
+        ${get("linkedin") ? "<p>Portfolio: " + escapeHTML(get("linkedin")) + "</p>" : ""}
+
+        ${section("CAREER OBJECTIVE", get("objective"))}
+        ${section("EDUCATION", get("education"))}
+        ${section("TECHNICAL SKILLS", get("skills"))}
+        ${section("WORK EXPERIENCE", get("experience"))}
+        ${section("PROJECTS", get("projects"))}
+        ${section("CERTIFICATIONS & ACHIEVEMENTS", get("certificates"))}
+        ${section("LANGUAGES", get("languages"))}
+        ${section("HOBBIES & INTERESTS", get("hobbies"))}
+        ${section("DECLARATION", get("declaration"))}
+    `;
+}
+
+function clearData() {
+    if (!confirm("Are you sure you want to delete all saved details?")) return;
+
+    localStorage.removeItem("myResumeData");
+
+    fields.forEach(id => {
+        document.getElementById(id).value = "";
+    });
+
+    document.getElementById("photo").value = "";
+    profilePhoto = "";
+
+    updateResume();
+    alert("All details cleared!");
+}
+
+fields.forEach(id => {
+    document.getElementById(id).addEventListener("input", updateResume);
+});
+
+loadData();
+</script>
+
+</body>
+</html>
