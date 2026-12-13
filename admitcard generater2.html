@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RAJ YADAV | All India Admit Card Portal</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+
+body{
+ background:#edf2f8;
+ color:#17243a;
+}
+
+header{
+ background:linear-gradient(135deg,#07152e,#174b82);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+}
+
+.brand{
+ color:#ffd700;
+ font-size:15px;
+ font-weight:bold;
+ letter-spacing:3px;
+ margin-bottom:12px;
+}
+
+header h1{
+ font-size:27px;
+}
+
+header p{
+ color:#d3e5ff;
+ margin-top:10px;
+}
+
+nav{
+ background:white;
+ padding:15px 5px;
+ text-align:center;
+ box-shadow:0 3px 10px #0001;
+}
+
+nav a{
+ display:inline-block;
+ margin:5px 10px;
+ color:#174b82;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:14px;
+}
+
+.container{
+ max-width:950px;
+ margin:30px auto;
+ padding:15px;
+}
+
+.search-box{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 5px 20px #0001;
+}
+
+h2{
+ color:#123e70;
+ margin-bottom:15px;
+}
+
+input,select{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border:1px solid #ccd5e1;
+ border-radius:8px;
+ font-size:15px;
+ background:white;
+}
+
+button{
+ width:100%;
+ padding:15px;
+ margin-top:10px;
+ border:none;
+ border-radius:8px;
+ background:#1264c0;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:hover{
+ background:#084a91;
+}
+
+.result-card{
+ background:white;
+ padding:18px;
+ margin-top:15px;
+ border-radius:12px;
+ border-left:5px solid #1264c0;
+ box-shadow:0 3px 12px #0001;
+}
+
+.result-card h3{
+ color:#123e70;
+ margin-bottom:10px;
+}
+
+.result-card a{
+ display:inline-block;
+ margin-top:12px;
+ color:#1264c0;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+.small{
+ color:#718096;
+ font-size:13px;
+ line-height:1.6;
+}
+
+.services{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:15px;
+ margin-top:20px;
+}
+
+.service-card{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ text-align:center;
+ box-shadow:0 3px 12px #0001;
+}
+
+.service-card h3{
+ color:#174b82;
+ margin:10px 0;
+}
+
+.service-card p{
+ font-size:13px;
+ color:#777;
+}
+
+footer{
+ background:#07152e;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:40px;
+}
+
+.footer-name{
+ color:#ffd700;
+ font-weight:bold;
+ font-size:19px;
+ margin:15px 0;
+}
+
+footer p{
+ font-size:13px;
+ color:#cbd5e1;
+ margin-top:8px;
+}
+
+@media(max-width:600px){
+ header h1{font-size:21px}
+ .brand{font-size:13px}
+ .container{margin:15px auto}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+ <div class="brand">
+ RAJ YADAV PRESENTS
+ </div>
+
+ <h1>🎓 ALL INDIA ADMIT CARD PORTAL</h1>
+
+ <p>One Platform | All Universities | Official Exam Portals</p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+ <a href="#">HOME</a>
+ <a href="#search">ADMIT CARD</a>
+ <a href="#services">SERVICES</a>
+ <a href="#about">ABOUT US</a>
+</nav>
+
+<div class="container">
+
+<!-- SEARCH SECTION -->
+
+<section class="search-box" id="search">
+
+ <h2>🔍 Find Your University</h2>
+
+ <p class="small">
+ Search your college or university to find its official examination portal.
+ </p>
+
+ <input
+ type="text"
+ id="university"
+ placeholder="Enter University / College Name">
+
+ <select id="state">
+  <option value="">Select State</option>
+  <option>Uttar Pradesh</option>
+  <option>Bihar</option>
+  <option>Delhi</option>
+  <option>Madhya Pradesh</option>
+  <option>Rajasthan</option>
+  <option>Maharashtra</option>
+  <option>West Bengal</option>
+  <option>Other</option>
+ </select>
+
+ <select id="service">
+  <option value="admit card">Admit Card</option>
+  <option value="exam form">Examination Form</option>
+  <option value="result">Exam Result</option>
+  <option value="time table">Time Table</option>
+ </select>
+
+ <button onclick="searchUniversity()">
+ 🔎 SEARCH NOW
+ </button>
+
+ <div id="results"></div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services" style="margin-top:30px">
+
+ <h2>📚 Student Services</h2>
+
+ <div class="services">
+
+  <div class="service-card">
+   <h3>📄 Admit Card</h3>
+   <p>Find official university admit card portals.</p>
+  </div>
+
+  <div class="service-card">
+   <h3>📊 Results</h3>
+   <p>Find official examination result websites.</p>
+  </div>
+
+  <div class="service-card">
+   <h3>📝 Exam Form</h3>
+   <p>Find university examination form portals.</p>
+  </div>
+
+  <div class="service-card">
+   <h3>📅 Time Table</h3>
+   <p>Find examination schedules and dates.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- OFFICIAL LINKS -->
+
+<section class="search-box" style="margin-top:30px">
+
+ <h2>🏛️ Important Official Websites</h2>
+
+ <div class="result-card">
+  <h3>DigiLocker</h3>
+  <p class="small">Access available digital academic documents.</p>
+  <a href="https://www.digilocker.gov.in/"
+  target="_blank" rel="noopener">Visit Website →</a>
+ </div>
+
+ <div class="result-card">
+  <h3>National Academic Depository</h3>
+  <p class="small">Academic document verification and access.</p>
+  <a href="https://nad.digilocker.gov.in/"
+  target="_blank" rel="noopener">Visit Website →</a>
+ </div>
+
+ <div class="result-card">
+  <h3>University Grants Commission</h3>
+  <p class="small">University information and official directory.</p>
+  <a href="https://www.ugc.gov.in/"
+  target="_blank" rel="noopener">Visit Website →</a>
+ </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="search-box" id="about" style="margin-top:30px">
+
+ <h2>About This Website</h2>
+
+ <p class="small">
+ ALL INDIA ADMIT CARD PORTAL is a student assistance platform
+ designed to help students locate official university and
+ college examination websites.
+ </p>
+
+ <p class="small" style="margin-top:12px">
+ Website Branding: RAJ YADAV
+ </p>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+ <h2 style="color:white">
+ 🎓 ALL INDIA ADMIT CARD PORTAL
+ </h2>
+
+ <div class="footer-name">
+ Developed & Managed by RAJ YADAV
+ </div>
+
+ <p>One Platform | All Universities | Official Exam Portals</p>
+
+ <p>
+ © 2026 RAJ YADAV | All Rights Reserved
+ </p>
+
+</footer>
+
+<script>
+
+// Verified university links database.
+// Add only official university examination URLs.
+
+const universityDatabase = [
+
+ // Example:
+ // {
+ //  name:"University Name",
+ //  state:"Uttar Pradesh",
+ //  admit:"https://official-university-domain.in"
+ // }
+
+];
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {
+   '&':'&amp;',
+   '<':'&lt;',
+   '>':'&gt;',
+   '"':'&quot;',
+   "'":'&#39;'
+  }[c];
+ });
+}
+
+function searchUniversity(){
+
+ let name=document.getElementById("university").value.trim();
+
+ let state=document.getElementById("state").value;
+
+ let service=document.getElementById("service").value;
+
+ let results=document.getElementById("results");
+
+ if(name===""){
+  alert("Please enter your University / College name!");
+  return;
+ }
+
+ let matches=universityDatabase.filter(function(u){
+
+  return u.name.toLowerCase().includes(name.toLowerCase())
+  && (!state || u.state===state);
+
+ });
+
+ let html="";
+
+ if(matches.length>0){
+
+  matches.forEach(function(u){
+
+   html+=`
+    <div class="result-card">
+     <h3>${escapeHTML(u.name)}</h3>
+
+     <p class="small">
+      State: ${escapeHTML(u.state)}
+     </p>
+
+     <a href="${escapeHTML(u.admit)}"
+     target="_blank" rel="noopener">
+      OPEN OFFICIAL PORTAL →
+     </a>
+    </div>
+   `;
+
+  });
+
+ }else{
+
+  let query=encodeURIComponent(
+   name+" "+state+" official "+service
+  );
+
+  html=`
+   <div class="result-card">
+
+    <h3>University Search Results</h3>
+
+    <p class="small">
+     No verified direct link found in our database.
+     Search for the official university website below.
+    </p>
+
+    <a href="https://www.google.com/search?q=${query}"
+    target="_blank" rel="noopener">
+     FIND OFFICIAL ${escapeHTML(service.toUpperCase())} PORTAL →
+    </a>
+
+   </div>
+  `;
+
+ }
+
+ results.innerHTML=html;
+
+}
+
+</script>
+
+</body>
+</html>
